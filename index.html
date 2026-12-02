@@ -2235,7 +2235,7 @@
 <!-- STARTUP POPUP MODAL -->
 <div id="startup-modal" class="modal">
     <div class="startup-modal-box">
-         <div class="sm-header" style="font-weight:900; font-size:18px; margin-bottom:10px;">🎁Good News🎁</div>
+         <div class="sm-header" style="font-weight:900; font-size:18px; margin-bottom:10px;">আসসালামু আলাইকুম 😍</div>
          <div id="startup-popup-content" class="startup-content">Loading...</div>
          <button class="startup-btn" onclick="document.getElementById('startup-modal').classList.remove('active')">Okay</button>
     </div>
@@ -3444,7 +3444,7 @@
             pd.busy = false;
             toggleLoader(false);
             const dup = e && e.message === 'DUP_TRX';
-            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'ব্যবহৃত Transaction ID।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
+            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'এই Transaction ID আগেই ব্যবহার হয়েছে।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
         }
     }
 
@@ -3547,7 +3547,7 @@
                 txID: wRef.id, date: new Date().toLocaleString(), createdAt: serverTimestamp()
             });
             toggleLoader(false); _wdBusy = false;
-            await Swal.fire({icon:'success', title:'Request Submitted', text:'অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন ।'});
+            await Swal.fire({icon:'success', title:'Request Submitted', text:'দয়া করে কিছুক্ষণ অপেক্ষা করুন।'});
             window.navigateSub('wallet');
         } catch(e) {
             toggleLoader(false); _wdBusy = false;
@@ -3599,7 +3599,7 @@
             });
             window._depBusy = false;
             toggleLoader(false);
-            Swal.fire({ icon: 'success', title: 'Payment Successful, text: 'আপনার ব্যালেন্স যোগ করা হয়েছে দয়াকরে ২-৩ মিনিট অপেক্ষা করুন।' }).then(() => {
+            Swal.fire({ icon: 'success', title: 'Payment Successful, text: 'আপনার পেমেন্ট সফল হয়েছে দয়া করে ২-৩ মিনিট অপেক্ষা করুন।' }).then(() => {
                 ['trx','amt','num'].forEach(p => { const el = document.getElementById(`${p}-${method}`); if(el) el.value = ''; });
                 window.navigateSub('history');
             });
@@ -3988,4 +3988,4 @@
     }
 </script>
 </body>
-  </html>
+</html>
