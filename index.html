@@ -274,6 +274,22 @@
         cursor: pointer;
     }
 
+
+    /* Google Sign-In button */
+    .google-signin-btn {
+        width:100%; min-height:52px; display:flex; align-items:center; justify-content:center; gap:12px;
+        background:#fff; color:#3c4043; border:1px solid #dadce0; border-radius:28px;
+        font-family:Roboto,Arial,sans-serif; font-size:15px; font-weight:600; letter-spacing:.1px;
+        cursor:pointer; margin:4px 0 16px; padding:0 18px;
+        box-shadow:0 2px 5px rgba(60,64,67,.12); transition:background .18s, box-shadow .18s, transform .18s;
+    }
+    .google-signin-btn:hover { background:#f8faff; box-shadow:0 3px 8px rgba(60,64,67,.2); }
+    .google-signin-btn:active { transform:scale(.99); }
+    .google-signin-btn:disabled { opacity:.65; cursor:wait; }
+    .google-signin-btn svg { width:21px; height:21px; flex:0 0 21px; }
+    .auth-or-divider { display:flex; align-items:center; gap:12px; color:#9aa0a6; font-size:12px; margin:0 0 15px; }
+    .auth-or-divider:before,.auth-or-divider:after { content:""; height:1px; background:#e5e7eb; flex:1; }
+
     /* --- LAYOUT & SECTIONS --- */
     .app-section {
         display: none;
@@ -1595,6 +1611,11 @@
         <div class="auth-bottom-card">
             <div class="auth-card-title">Sign In</div>
             
+            <button type="button" class="google-signin-btn" onclick="window.googleLogin('login')">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.62 5.91c4.45-4.11 7.15-10.17 7.15-17.56z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                <span>Continue with Google</span>
+            </button>
+            <div class="auth-or-divider">OR</div>
             <div class="auth-input-group">
                  <input type="email" id="login-email" class="auth-input-field" placeholder="Email Address">
             </div>
@@ -1628,6 +1649,11 @@
         <div class="auth-bottom-card">
             <div class="auth-card-title">Sign Up</div> <!-- Text as per image -->
             
+            <button type="button" class="google-signin-btn" onclick="window.googleLogin('register')">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.62 5.91c4.45-4.11 7.15-10.17 7.15-17.56z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                <span>Sign up with Google</span>
+            </button>
+            <div class="auth-or-divider">OR</div>
             <div class="auth-input-group">
                  <input type="text" id="reg-username" class="auth-input-field" placeholder="UserName">
             </div>
@@ -2027,7 +2053,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার BKASH মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে আপনার ওয়ালেটে ব্যালেন্স যোগ হয়ে যাবে।</li>
                 </ul>
             </div>
 
@@ -2048,7 +2074,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার Rocket মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে আপনার ওয়ালেটে ব্যালেন্স যোগ হয়ে যাবে।</li>
                 </ul>
             </div>
 
@@ -2069,7 +2095,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার NAGAD মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে আপনার ওয়ালেটে ব্যালেন্স যোগ হয়ে যাবে।</li>
                 </ul>
             </div>
 
@@ -2209,7 +2235,7 @@
 <!-- STARTUP POPUP MODAL -->
 <div id="startup-modal" class="modal">
     <div class="startup-modal-box">
-         <div class="sm-header" style="font-weight:900; font-size:18px; margin-bottom:10px;">আসসালামু আলাইকুম 😍</div>
+         <div class="sm-header" style="font-weight:900; font-size:18px; margin-bottom:10px;">🎁Good News🎁</div>
          <div id="startup-popup-content" class="startup-content">Loading...</div>
          <button class="startup-btn" onclick="document.getElementById('startup-modal').classList.remove('active')">Okay</button>
     </div>
@@ -2280,7 +2306,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, initializeFirestore, collection, doc, setDoc, addDoc, updateDoc, getDoc, getDocs, onSnapshot, query, orderBy, where, increment, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = {
   apiKey: "AIzaSyCdCFqtmOdLp5zVAdjOow9Qq_7Lt7Z7wh0",
@@ -2296,6 +2322,8 @@
     // Android WebView-এ রিয়েল-টাইম আপডেট ঠিকমতো পেতে long-polling ব্যবহার
     const db = initializeFirestore(app, { experimentalForceLongPolling: true });
     const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     // ---- নিরাপত্তা হেল্পার: ইউজারের দেওয়া সব লেখা HTML-এ বসানোর আগে escape করা হয় ----
     function escHtml(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -2321,6 +2349,7 @@
     // Expose functions to window
     window.verifyAutoPay = verifyAutoPay;
     window.emailLogin = emailLogin;
+    window.googleLogin = googleLogin;
     window.emailRegister = emailRegister;
     window.handleLogout = handleLogout;
     window.toggleAuthMode = toggleAuthMode;
@@ -3415,7 +3444,7 @@
             pd.busy = false;
             toggleLoader(false);
             const dup = e && e.message === 'DUP_TRX';
-            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'এই Transaction ID আগেই ব্যবহার হয়েছে।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
+            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'ব্যবহৃত Transaction ID।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
         }
     }
 
@@ -3511,14 +3540,14 @@
             const prev = await getDocs(collection(db, 'users', currentUser.uid, 'transactions'));
             let pend = 0;
             prev.forEach(d => { const x = d.data(); if(x.type === 'Withdraw' && x.status === 'Pending') pend += Number(x.amount)||0; });
-            if(am + pend > winningBal) { toggleLoader(false); _wdBusy = false; return warn("আপনার আগের Pending Withdraw রিকোয়েস্ট আছে। অ্যাডমিন সেটি প্রসেস করার পর আবার চেষ্টা করুন।"); }
+            if(am + pend > winningBal) { toggleLoader(false); _wdBusy = false; return warn("আপনার আগের Pending Withdraw রিকোয়েস্ট আছে। সেটি প্রসেস হওয়ার পর আবার চেষ্টা করুন।"); }
             const wRef = doc(collection(db, 'users', currentUser.uid, 'transactions'));
             await setDoc(wRef, {
                 type: 'Withdraw', amount: am, number: num, method: met, status: 'Pending',
                 txID: wRef.id, date: new Date().toLocaleString(), createdAt: serverTimestamp()
             });
             toggleLoader(false); _wdBusy = false;
-            await Swal.fire({icon:'success', title:'Request Submitted', text:'অ্যাডমিন যাচাই করে টাকা পাঠিয়ে দেবে।'});
+            await Swal.fire({icon:'success', title:'Request Submitted', text:'অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন ।'});
             window.navigateSub('wallet');
         } catch(e) {
             toggleLoader(false); _wdBusy = false;
@@ -3570,7 +3599,7 @@
             });
             window._depBusy = false;
             toggleLoader(false);
-            Swal.fire({ icon: 'success', title: 'রিকোয়েস্ট জমা হয়েছে', text: 'অ্যাডমিন যাচাই করার পর আপনার ব্যালেন্সে টাকা যোগ হবে।' }).then(() => {
+            Swal.fire({ icon: 'success', title: 'Payment Successful, text: 'আপনার ব্যালেন্স যোগ করা হয়েছে দয়াকরে ২-৩ মিনিট অপেক্ষা করুন।' }).then(() => {
                 ['trx','amt','num'].forEach(p => { const el = document.getElementById(`${p}-${method}`); if(el) el.value = ''; });
                 window.navigateSub('history');
             });
@@ -3719,6 +3748,69 @@
             'auth/requires-recent-login': 'নিরাপত্তার জন্য আবার Login করে চেষ্টা করুন।'
         };
         return map[c] || (e && e.message) || 'কিছু একটা সমস্যা হয়েছে';
+    }
+
+    async function googleLogin(mode = 'login') {
+        const btns = document.querySelectorAll('.google-signin-btn');
+        btns.forEach(b => { b.disabled = true; });
+        toggleLoader(true);
+        try {
+            const result = await signInWithPopup(auth, googleProvider);
+            const user = result.user;
+            const userRef = doc(db, 'users', user.uid);
+            const userSnap = await getDoc(userRef);
+
+            // নতুন Google ব্যবহারকারীর জন্য আগের Email registration-এর মতোই users ডকুমেন্ট তৈরি
+            if (!userSnap.exists()) {
+                const myReferCode = ('DB' + user.uid.slice(0, 6)).toUpperCase();
+                let referredBy = null;
+                const promoInput = document.getElementById('reg-promo');
+                const promo = (mode === 'register' && promoInput ? promoInput.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (promo) {
+                    try {
+                        const rc = await getDoc(doc(db, 'referCodes', promo));
+                        if (rc.exists() && rc.data().uid && rc.data().uid !== user.uid) referredBy = rc.data().uid;
+                    } catch (err) { console.warn('Google referral lookup failed', err); }
+                }
+                await setDoc(userRef, {
+                    username: user.displayName || (user.email ? user.email.split('@')[0] : 'Google User'),
+                    email: user.email || '',
+                    phone: '',
+                    deposit: 0,
+                    winning: 0,
+                    referCode: myReferCode,
+                    referredBy: referredBy,
+                    referBonusGiven: false,
+                    photoURL: user.photoURL || ''
+                });
+                try { await setDoc(doc(db, 'referCodes', myReferCode), { uid: user.uid }); }
+                catch (err) { console.error('Google referCode publish failed', err); }
+            } else {
+                const existing = userSnap.data() || {};
+                const updates = {};
+                if (!existing.username) updates.username = user.displayName || 'User';
+                if (!existing.email && user.email) updates.email = user.email;
+                if (!existing.photoURL && user.photoURL) updates.photoURL = user.photoURL;
+                if (Object.keys(updates).length) await updateDoc(userRef, updates);
+            }
+            // onAuthStateChanged বাকি UI ও ব্যালেন্স লোড করবে
+        } catch (e) {
+            console.error('Google Sign-In failed:', e);
+            let message = authErrMsg(e);
+            if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/cancelled-popup-request')) {
+                message = 'Google Login popup ব্লক হয়েছে। ব্রাউজারের popup অনুমতি দিন অথবা Chrome-এ সাইটটি খুলে চেষ্টা করুন।';
+            } else if (e && e.code === 'auth/unauthorized-domain') {
+                message = 'এই ওয়েবসাইটের ডোমেইন Firebase Authentication-এর Authorized domains-এ যোগ করা নেই।';
+            } else if (e && e.code === 'auth/operation-not-allowed') {
+                message = 'Firebase Console থেকে Authentication → Sign-in method → Google চালু করুন।';
+            } else if (e && (e.code === 'auth/invalid-credential' || e.code === 'auth/unauthorized-domain')) {
+                message = authErrMsg(e);
+            }
+            Swal.fire({ icon: 'error', title: 'Google Login Failed', text: message });
+        } finally {
+            toggleLoader(false);
+            btns.forEach(b => { b.disabled = false; });
+        }
     }
 
     function emailLogin() {
@@ -3896,4 +3988,4 @@
     }
 </script>
 </body>
-    </html>
+  </html>
