@@ -2053,7 +2053,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার BKASH মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে অটোমেটিক টাকা আপনার অয়ালেয়লেটে চলে আসবে।</li>
                 </ul>
             </div>
 
@@ -2074,7 +2074,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার Rocket মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে অটোমেটিক টাকা আপনার অয়ালেয়লেটে চলে আসবে।</li>
                 </ul>
             </div>
 
@@ -2095,7 +2095,7 @@
                 </div>
                 <ul class="am-list" style="margin-top:10px;">
                     <li>নিশ্চিত করতে এখন আপনার NAGAD মোবাইল মেনু পিন লিখুন।</li>
-                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবে।</li>
+                    <li>এখন উপরের বক্সে Transaction ID, Amount ও আপনার নম্বর দিয়ে নিচের SUBMIT বাটনে ক্লিক করুন। ২-৩ মিনিটের মধ্যে অটোমেটিক টাকা আপনার অয়ালেয়লেটে চলে আসবে।</li>
                 </ul>
             </div>
 
@@ -3444,7 +3444,7 @@
             pd.busy = false;
             toggleLoader(false);
             const dup = e && e.message === 'DUP_TRX';
-            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'এই Transaction ID আগেই ব্যবহার হয়েছে।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
+            Swal.fire({ icon:'error', title: dup ? 'ডুপ্লিকেট TrxID' : 'অর্ডার হয়নি', text: dup ? 'এই Transaction ID একবার ব্যবহার হয়েছে।' : ((e && e.message) || 'আবার চেষ্টা করুন') });
         }
     }
 
@@ -3540,14 +3540,14 @@
             const prev = await getDocs(collection(db, 'users', currentUser.uid, 'transactions'));
             let pend = 0;
             prev.forEach(d => { const x = d.data(); if(x.type === 'Withdraw' && x.status === 'Pending') pend += Number(x.amount)||0; });
-            if(am + pend > winningBal) { toggleLoader(false); _wdBusy = false; return warn("আপনার আগের Pending Withdraw রিকোয়েস্ট আছে। অ্যাডমিন সেটি প্রসেস করার পর আবার চেষ্টা করুন।"); }
+            if(am + pend > winningBal) { toggleLoader(false); _wdBusy = false; return warn("আপনার আগের Pending Withdraw রিকোয়েস্ট আছে। সেটি প্রসেস হওয়ার পর আবার চেষ্টা করুন।"); }
             const wRef = doc(collection(db, 'users', currentUser.uid, 'transactions'));
             await setDoc(wRef, {
                 type: 'Withdraw', amount: am, number: num, method: met, status: 'Pending',
                 txID: wRef.id, date: new Date().toLocaleString(), createdAt: serverTimestamp()
             });
             toggleLoader(false); _wdBusy = false;
-            await Swal.fire({icon:'success', title:'Request Submitted', text:'অ্যাডমিন যাচাই করে টাকা পাঠিয়ে দেবে।'});
+            await Swal.fire({icon:'success', title:'Request Submitted', text:'দয়াকরে কিছুক্ষণ অপেক্ষা করুন। ।'});
             window.navigateSub('wallet');
         } catch(e) {
             toggleLoader(false); _wdBusy = false;
@@ -3599,7 +3599,7 @@
             });
             window._depBusy = false;
             toggleLoader(false);
-            Swal.fire({ icon: 'success', title: 'রিকোয়েস্ট জমা হয়েছে', text: 'অ্যাডমিন যাচাই করার পর আপনার ব্যালেন্সে টাকা যোগ হবে।' }).then(() => {
+            Swal.fire({ icon: 'success', title: 'রিকোয়েস্ট সফল হয়েছে', text: 'ব্যালেন্স যোগ হতে ২-৩ মিনিট অপেক্ষা করুন।' }).then(() => {
                 ['trx','amt','num'].forEach(p => { const el = document.getElementById(`${p}-${method}`); if(el) el.value = ''; });
                 window.navigateSub('history');
             });
